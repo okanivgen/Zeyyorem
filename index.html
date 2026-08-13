@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0d0d0d; color: #d4af37; font-family: 'Georgia', serif; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+        
+        #mainContent { display: none; text-align: center; max-width: 600px; padding: 20px; }
+        .poem-text { font-size: 1.4rem; font-style: italic; margin-bottom: 20px; line-height: 1.7; color: #f5f5f5; }
+        button { background: transparent; color: #d4af37; border: 1px solid #d4af37; padding: 15px 30px; cursor: pointer; border-radius: 50px; font-size: 1rem; transition: 0.3s; }
+        button:hover { background: #d4af37; color: #0d0d0d; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h1 style="margin-bottom:20px;">Sana Özel Bir An...</h1>
+        <button onclick="startExperience()">🎻 Kemanı Hisset ve Başla</button>
+    </div>
+
+    <div id="mainContent">
+        <h1 style="font-family: cursive; margin-bottom: 30px;">Bir Melodi, Bir Pişmanlık...</h1>
+        <div id="poemDisplay" class="poem-text">"Sana bakmak bütün haftanın yorgunluğunu almak gibi..."</div>
+        <button onclick="changePoem()">Başka Şiire Geç 📜</button>
+    </div>
+
+    <!-- GERÇEK KEMAN SESİ LİNKİ -->
+    <audio id="audio" loop src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8808169.mp3?filename=sad-violin-solo-108848.mp3"></audio>
+
+    <script>
+        const poems = [
+            "Sana bakmak bütün haftanın yorgunluğunu almak gibi.",
+            "Bir keman sesinde kaybolmak gibi seni sevmek, ve unutmak geri kalan her şeyi...",
+            "Gece usulca yaklaşır, pişmanlıklar birikir. Anlarsın ki eksik kalan ne varsa dünyada, aslında senin o dokunduğun tellerdedir.",
+            "Ben seni unutmak için sevseydim, sana olan sevgimi kalbime gömerdim.",
+            "Bütün ince şeyler kısalıyor, geç kalındı sanki bir şeylere."
+        ];
+
+        function startExperience() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('audio').play();
+        }
+
+        function changePoem() {
+            const display = document.getElementById('poemDisplay');
+            let randomPoem = poems[Math.floor(Math.random() * poems.length)];
+            display.innerText = `"${randomPoem}"`;
+        }
+    </script>
+</body>
+</html>
